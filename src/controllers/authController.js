@@ -77,8 +77,11 @@ const verifyOtp = async (req, res, next) => {
       : undefined;
 
     let user = await User.findOne({
-      phone: normalized.phone,
-      countryCode: normalized.countryCode,
+      $or: [
+        { phone: normalized.phone, countryCode: normalized.countryCode },
+        { phone: normalized.phone },
+        { mobile: normalized.phone },
+      ],
     });
 
     if (!user) {
@@ -95,6 +98,8 @@ const verifyOtp = async (req, res, next) => {
         return next(new AppError('This account has been deactivated', 403, 'ACCOUNT_INACTIVE'));
       }
 
+      if (!user.phone) user.phone = normalized.phone;
+      if (!user.countryCode) user.countryCode = normalized.countryCode;
       user.isVerified = true;
       if (requestedLang) {
         user.preferredLanguage = requestedLang;
