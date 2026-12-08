@@ -40,6 +40,9 @@ app.use(
     credentials: true,
   })
 );
+// Serve devotional MP3 audio files for mobile streaming
+app.use('/audio', express.static(path.join(__dirname, '../public/audio')));
+
 // App content (temples, Explore, Devotion, horoscope, festivals…) — mounted before the
 // global 64kb JSON parser because admin content updates can be larger.
 app.use('/api/content', contentRoutes);
