@@ -9,6 +9,7 @@ const sacredLibraryRoutes = require('./routes/sacredLibraryRoutes');
 const panchangamRoutes = require('./routes/panchangamRoutes');
 const contentRoutes = require('./routes/contentRoutes');
 const userProfileRoutes = require('./routes/userProfileRoutes');
+const priestBookingRoutes = require('./routes/priestBookingRoutes');
 const { notFound, errorHandler } = require('./middleware/errorMiddleware');
 
 const app = express();
@@ -61,6 +62,7 @@ app.use('/api/auth', authRoutes);
 app.use('/api/japa', japaRoutes);
 app.use('/api/sacred-library', sacredLibraryRoutes);
 app.use('/api/panchangam', panchangamRoutes);
+app.use('/api/priest-bookings', priestBookingRoutes);
 
 // Serve the built web app (frontend/dist) so the whole app runs at http://localhost:5000
 // without a separate frontend dev server. Rebuild it with `npm run build` in frontend.

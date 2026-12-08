@@ -9,6 +9,7 @@ const EXPLORE_KEYS = [
   'requestedPriests',
   'joinedCircles',
   'notifiedItems',
+  'priestBookings',
 ];
 
 const toClient = (profile, user) => ({

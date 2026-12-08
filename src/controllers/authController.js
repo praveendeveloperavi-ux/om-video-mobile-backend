@@ -100,6 +100,10 @@ const verifyOtp = async (req, res, next) => {
 
       if (!user.phone) user.phone = normalized.phone;
       if (!user.countryCode) user.countryCode = normalized.countryCode;
+      if (!['User', 'Priest', 'Admin', 'SuperAdmin'].includes(user.role)) user.role = 'User';
+      if (!SUPPORTED_LANGUAGES.includes(user.preferredLanguage)) {
+        user.preferredLanguage = requestedLang || 'en';
+      }
       user.isVerified = true;
       if (requestedLang) {
         user.preferredLanguage = requestedLang;
